@@ -23,3 +23,6 @@ example/android/app/build/
 
 # Built demo APK
 *.apk
+
+# Packed tarballs
+*.tgz

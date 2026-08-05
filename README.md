@@ -11,11 +11,28 @@ choosing between "top" and "bottom".
 > **Platform support:** Android (MAS 4.18.1) and iOS (MAS 4.18.1). Requires
 > React Native ≥ 0.76 with the New Architecture enabled.
 
+**[Full integration guide →](docs/INTEGRATION.md)** — step by step, both platforms,
+plus a troubleshooting table for the errors you are most likely to hit first.
+
 ## Install
 
+Not on the npm registry yet. Install the release tarball, which ships prebuilt
+so there is no build step on your machine:
+
 ```sh
-npm install react-native-yodo1
+npm install https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.1.0/react-native-yodo1-0.1.0.tgz
 ```
+
+Or pin it in `package.json`:
+
+```json
+"dependencies": {
+  "react-native-yodo1": "https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.1.0/react-native-yodo1-0.1.0.tgz"
+}
+```
+
+Autolinking works exactly as it would from npm. Once the package is on the
+registry this becomes `npm install react-native-yodo1`.
 
 ### Android
 
