@@ -1,7 +1,32 @@
 {
-  "name": "react-native-yodo1-mas",
+  "name": "react-native-yodo1",
   "version": "0.1.0",
   "description": "React Native plugin for the Yodo1 MAS ad mediation SDK, with a real view-based banner component",
+  "author": {
+    "name": "rafaykhan99",
+    "email": "rafayhamid7@gmail.com",
+    "url": "https://github.com/rafaykhan99"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/rafaykhan99/yodo1-mas-react-native#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafaykhan99/yodo1-mas-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rafaykhan99/yodo1-mas-react-native/issues"
+  },
+  "keywords": [
+    "react-native",
+    "android",
+    "yodo1",
+    "mas",
+    "ads",
+    "mediation",
+    "banner",
+    "interstitial",
+    "rewarded"
+  ],
   "main": "./lib/commonjs/index.js",
   "module": "./lib/module/index.js",
   "types": "./lib/typescript/commonjs/src/index.d.ts",
@@ -37,18 +62,6 @@
     "typecheck": "tsc --noEmit",
     "prepare": "bob build"
   },
-  "keywords": [
-    "react-native",
-    "android",
-    "yodo1",
-    "mas",
-    "ads",
-    "mediation",
-    "banner",
-    "interstitial",
-    "rewarded"
-  ],
-  "license": "MIT",
   "peerDependencies": {
     "react": ">=18.2.0",
     "react-native": ">=0.76.0"

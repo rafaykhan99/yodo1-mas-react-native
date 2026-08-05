@@ -13,15 +13,15 @@ mas_pod = ENV["YODO1_MAS_POD"] || "Yodo1MasFull"
 mas_version = ENV["YODO1_MAS_VERSION"] || "4.18.1"
 
 Pod::Spec.new do |s|
-  s.name         = "react-native-yodo1-mas"
+  s.name         = "react-native-yodo1"
   s.version      = package["version"]
   s.summary      = package["description"]
-  s.homepage     = package["homepage"] || "https://github.com/"
+  s.homepage     = package["homepage"]
   s.license      = package["license"]
-  s.authors      = package["author"] || { "Yodo1 MAS React Native" => "" }
+  s.authors      = { package["author"]["name"] => package["author"]["email"] }
 
   s.platforms    = { :ios => min_ios_version_supported }
-  s.source       = { :git => "", :tag => "#{s.version}" }
+  s.source       = { :git => package["repository"]["url"].sub(/\Agit\+/, ""), :tag => "v#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm}"
 

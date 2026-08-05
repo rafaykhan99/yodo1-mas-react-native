@@ -18,7 +18,7 @@ import Yodo1Mas, {
   type BannerAdSize,
   type FullScreenAdType,
   type Yodo1MasBannerHandle,
-} from 'react-native-yodo1-mas';
+} from 'react-native-yodo1';
 
 // MAS issues a separate app key per platform — they are tied to the store
 // listing, not to the project.

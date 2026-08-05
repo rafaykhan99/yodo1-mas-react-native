@@ -5,7 +5,7 @@
 // own build.gradle are not enough for a consuming app. Apply this from your
 // app's android/build.gradle to contribute them to every project:
 //
-//   apply from: file("../node_modules/react-native-yodo1-mas/android/yodo1-repositories.gradle")
+//   apply from: file("../node_modules/react-native-yodo1/android/yodo1-repositories.gradle")
 //
 // Note: some corporate/ISP DNS resolvers blackhole `android-sdk.is.com`
 // (ironSource) as an ad domain. If it resolves to 127.0.0.1 on your network,

@@ -1,4 +1,4 @@
-# react-native-yodo1-mas
+# react-native-yodo1
 
 React Native bindings for the [Yodo1 MAS](https://developers.yodo1.com/docs/sdk/guides/android/integration)
 ad mediation SDK.
@@ -14,7 +14,7 @@ choosing between "top" and "bottom".
 ## Install
 
 ```sh
-npm install react-native-yodo1-mas
+npm install react-native-yodo1
 ```
 
 ### Android
@@ -45,7 +45,7 @@ inside a library module, so the mediation adapters will not resolve otherwise.
 Add this to the bottom of `android/build.gradle`:
 
 ```groovy
-apply from: file("../node_modules/react-native-yodo1-mas/android/yodo1-repositories.gradle")
+apply from: file("../node_modules/react-native-yodo1/android/yodo1-repositories.gradle")
 ```
 
 The plugin depends on `com.yodo1.mas:full`, which bundles every mediation
@@ -154,7 +154,7 @@ Initialization needs a foreground activity, so call it from your app once
 mounted. Ads requested before this resolves are queued, not lost.
 
 ```tsx
-import Yodo1Mas from 'react-native-yodo1-mas';
+import Yodo1Mas from 'react-native-yodo1';
 
 await Yodo1Mas.initialize({
   appKey: 'YOUR_MAS_APP_KEY',
@@ -210,7 +210,7 @@ you know when your game is ready to interrupt the player with a consent prompt.
 ## Banners
 
 ```tsx
-import { Yodo1MasBanner } from 'react-native-yodo1-mas';
+import { Yodo1MasBanner } from 'react-native-yodo1';
 
 <Yodo1MasBanner size="adaptiveBanner" placement="home_footer" />;
 ```
@@ -306,7 +306,7 @@ automatically — MAS requires those to be set before `loadAd()`.
 ## Full-screen ads
 
 ```tsx
-import Yodo1Mas from 'react-native-yodo1-mas';
+import Yodo1Mas from 'react-native-yodo1';
 
 await Yodo1Mas.loadAd('rewarded');
 
@@ -358,7 +358,7 @@ first prompt, and the init-time flow gives no way back in. Wire this to a
 "Privacy settings" entry in your app:
 
 ```tsx
-import Yodo1Mas, { Yodo1MasUmpErrorCode } from 'react-native-yodo1-mas';
+import Yodo1Mas, { Yodo1MasUmpErrorCode } from 'react-native-yodo1';
 
 const result = await Yodo1Mas.showUmpForExistingUser();
 
