@@ -1,0 +1,25 @@
+node_modules/
+lib/
+.buildtest/
+.DS_Store
+*.log
+
+# Example app
+example/ios/Pods/
+example/ios/build/
+example/ios/Podfile.lock
+example/ios/*.xcworkspace
+example/vendor/
+
+# Android
+android/build/
+android/.gradle/
+android/local.properties
+android/.cxx/
+example/node_modules/
+example/android/build/
+example/android/.gradle/
+example/android/app/build/
+
+# Built demo APK
+*.apk

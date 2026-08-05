@@ -1,0 +1,31 @@
+// Ad network Maven repositories required by the MAS mediation adapters.
+//
+// Gradle resolves an app's dependency graph using the *app's* repositories, not
+// those declared inside a library module — so the repositories in this plugin's
+// own build.gradle are not enough for a consuming app. Apply this from your
+// app's android/build.gradle to contribute them to every project:
+//
+//   apply from: file("../node_modules/react-native-yodo1-mas/android/yodo1-repositories.gradle")
+//
+// Note: some corporate/ISP DNS resolvers blackhole `android-sdk.is.com`
+// (ironSource) as an ad domain. If it resolves to 127.0.0.1 on your network,
+// either use a different resolver or exclude the ironSource/TopOn adapters.
+
+def yodo1MasRepositories = { org.gradle.api.artifacts.dsl.RepositoryHandler handler ->
+    handler.google()
+    handler.mavenCentral()
+    handler.maven { url "https://android-sdk.is.com" }                                          // ironSource
+    handler.maven { url "https://artifact.bytedance.com/repository/pangle" }                    // Pangle
+    handler.maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
+    handler.maven { url "https://artifactory.bidmachine.io/bidmachine" }                        // BidMachine
+    handler.maven { url "https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android" }           // Yodo1 network
+    handler.maven { url "https://repo.pubmatic.com/artifactory/public-repos" }                  // PubMatic
+    handler.maven { url "https://cboost.jfrog.io/artifactory/chartboost-ads/" }                 // Chartboost
+    handler.maven { url "https://sdk.tapjoy.com/" }                                             // Tapjoy
+}
+
+if (project == rootProject) {
+    allprojects { proj -> yodo1MasRepositories(proj.repositories) }
+} else {
+    yodo1MasRepositories(repositories)
+}

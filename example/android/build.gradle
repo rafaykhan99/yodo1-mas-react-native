@@ -1,0 +1,46 @@
+buildscript {
+    ext {
+        buildToolsVersion = "36.0.0"
+        minSdkVersion = 24
+        compileSdkVersion = 36
+        targetSdkVersion = 36
+        ndkVersion = "27.1.12297006"
+        kotlinVersion = "2.1.20"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
+}
+
+apply plugin: "com.facebook.react.rootproject"
+
+// Contributes the ad network Maven repositories the MAS mediation adapters
+// resolve from. Required: Gradle resolves this app's dependency graph using the
+// app's repositories, not those declared inside the plugin's library module.
+apply from: file("../node_modules/react-native-yodo1-mas/android/yodo1-repositories.gradle")
+
+// Yodo1's ironSource and TopOn adapters resolve from https://android-sdk.is.com,
+// which this network's DNS blackholes to 127.0.0.1 as an ad domain. Dropping
+// them still leaves AdMob, AppLovin, Meta, Unity, Vungle, Mintegral, Pangle,
+// Bigo, InMobi, Fyber, BidMachine and Moloco to mediate with.
+//
+// This has to be `allprojects`: the plugin's own library module resolves the MAS
+// artifact on its compile classpath, so excluding only in :app is not enough.
+// Set yodo1IncludeIronSource=true in gradle.properties once that host resolves.
+if (!(findProperty('yodo1IncludeIronSource') ?: 'false').toBoolean()) {
+    allprojects {
+        configurations.all {
+            exclude module: 'ironsource'
+            exclude module: 'topon'
+            exclude group: 'com.yodo1.mas.mediation.ironsource.adapters'
+            exclude group: 'com.anythink.sdk'
+            exclude group: 'com.ironsource.sdk'
+        }
+    }
+}
