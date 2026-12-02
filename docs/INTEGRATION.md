@@ -22,7 +22,7 @@ per platform** (they differ — one for the iOS listing, one for Android) and th
 ## 1. Install
 
 ```sh
-npm install https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.1.0/react-native-yodo1-0.1.0.tgz
+npm install https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.2.0/react-native-yodo1-0.2.0.tgz
 ```
 
 Autolinking finds the module on both platforms. Nothing to register manually.
