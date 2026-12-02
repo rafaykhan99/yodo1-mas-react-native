@@ -1,7 +1,7 @@
 # Next steps
 
-State of play after v0.1.0, roughly in the order worth doing. Nothing here is
-blocking use of the plugin — v0.1.0 installs and works — but the verification
+State of play after v0.2.0, roughly in the order worth doing. Nothing here is
+blocking use of the plugin — v0.2.0 installs and works — but the verification
 gaps in particular are worth closing before this carries real ad revenue.
 
 ---
@@ -17,8 +17,8 @@ gaps in particular are worth closing before this carries real ad revenue.
       `@rafaykhan021/mas-capacitor` is strong corroboration. Human review, so
       expect days.
 - [ ] **Publish to npm** once recovered. `npm publish` uses the identical
-      tarball already attached to the v0.1.0 release — nothing is wasted.
-- [ ] **Cut 0.1.1** at that point purely so the README install line points at
+      tarball already attached to the latest GitHub release — nothing is wasted.
+- [ ] **Cut a patch release** at that point purely so the README install line points at
       the registry rather than the release URL.
 
 ---
@@ -122,5 +122,5 @@ MAS supports these; the plugin does not surface them yet. None are required.
       Android `assembleRelease` would catch the class of breakage that only
       showed up manually — the missing `modulesProvider`, the renamed Gradle
       project, the repositories script.
-- [ ] **Decide on 1.0.0.** `0.1.0` honestly signals that full-screen formats
+- [ ] **Decide on 1.0.0.** `0.x` honestly signals that full-screen formats
       are unproven on device. Bump once the verification gaps above close.
