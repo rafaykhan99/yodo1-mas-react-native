@@ -15,9 +15,11 @@ import {
 } from 'react-native-safe-area-context';
 import Yodo1Mas, {
   Yodo1MasBanner,
+  Yodo1MasNativeAd,
   type BannerAdSize,
   type FullScreenAdType,
   type Yodo1MasBannerHandle,
+  type Yodo1MasNativeAdHandle,
 } from 'react-native-yodo1';
 
 // MAS issues a separate app key per platform — they are tied to the store
@@ -78,6 +80,8 @@ function Demo() {
   const [bannerSize, setBannerSize] = useState<BannerAdSize>('banner');
   const [showAnchored, setShowAnchored] = useState(true);
   const inlineBanner = useRef<Yodo1MasBannerHandle>(null);
+  const nativeAd = useRef<Yodo1MasNativeAdHandle>(null);
+  const [nativeHeight, setNativeHeight] = useState(300);
 
   const append = useCallback((line: string) => {
     setLog((current) =>
@@ -241,6 +245,44 @@ function Demo() {
         />
 
         <View style={styles.block}>
+          <Text style={[styles.label, theme]}>Native ad — slot height</Text>
+          <Row>
+            {[120, 300].map((height) => (
+              <Chip
+                key={height}
+                label={`${height}`}
+                active={height === nativeHeight}
+                onPress={() => setNativeHeight(height)}
+              />
+            ))}
+            <Chip label="Reload" onPress={() => nativeAd.current?.loadAd()} />
+            <Chip
+              label="Destroy"
+              onPress={() => nativeAd.current?.destroyAd()}
+            />
+          </Row>
+        </View>
+
+        {/* The template is fitted to the box at request time; Reload after
+            changing the height to see it re-laid out. */}
+        <Yodo1MasNativeAd
+          ref={nativeAd}
+          placement="demo_native"
+          adBackgroundColor={isDark ? '#1b1b22' : '#ffffff'}
+          style={[styles.native, { height: nativeHeight }]}
+          onAdLoaded={(e) =>
+            append(`🧩 native ad filled ${e.width}×${e.height}`)
+          }
+          onAdFailedToLoad={(e) =>
+            append(`❌ native ad — ${e.message} (${e.code})`)
+          }
+          onAdClicked={() => append('👆 native ad clicked')}
+          onAdRevenuePaid={(e) =>
+            append(`💰 native $${e.revenue.toFixed(6)} via ${e.network}`)
+          }
+        />
+
+        <View style={styles.block}>
           <Text style={[styles.label, theme]}>Tools</Text>
           <Row>
             <Chip
@@ -330,6 +372,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 13, color: '#1a1a22', fontWeight: '600' },
   chipTextActive: { color: '#fff' },
   inline: { alignSelf: 'center', marginTop: 8 },
+  native: { marginTop: 8, borderRadius: 12, overflow: 'hidden' },
   logLine: {
     fontSize: 11,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',

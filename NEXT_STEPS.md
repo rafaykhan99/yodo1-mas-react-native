@@ -34,8 +34,9 @@ example app will not initialize until you put the real values back.**
 - [ ] `example/ios/Example/Info.plist` — `GADApplicationIdentifier`. Currently
       Google's public *test* ID, so the app builds but MAS will reject init
       with `APP_ID_UNVERIFIED`.
-- [ ] Android needs no edit — pass
-      `./gradlew assembleRelease -PyodoAdmobAppId=ca-app-pub-…~…` instead.
+- [ ] Android needs no file edit. Pass the package name and AdMob ID as
+      build flags instead:
+      `./gradlew assembleRelease -PyodoApplicationId=… -PyodoAdmobAppId=ca-app-pub-…~…`
 
 Keep these out of commits. If you want them persisted locally, a gitignored
 `.env` read at build time is the cleanest option.
@@ -51,6 +52,11 @@ Ranked by how much risk they carry.
       actually been loaded or shown — banner is the only format that
       self-starts, so it is the only one runtime-proven. This is the largest
       untested surface.
+- [ ] **Load a native ad on a device.** `<Yodo1MasNativeAd />` builds on both
+      platforms but has not been filled at runtime. Things to check: the
+      template fits the slot at 120 and 300 height, `Reload` swaps the
+      creative, and the ad survives scrolling in and out of a list. It also
+      needs native placements enabled for the app in the Yodo1 dashboard.
 - [ ] **Run anything on Android at runtime.** The APK builds and contains all
       the right classes, but no device or emulator was ever available. Android
       has had zero runtime verification.
@@ -103,8 +109,10 @@ MAS supports these; the plugin does not surface them yet. None are required.
       `placement`; only `placement` is currently plumbed through.
 - [ ] UMP `NOT_SET` state — currently collapsed to enable/disable, losing the
       third option that defers to your dashboard.
-- [ ] Native ads and rewarded interstitial — both exist in MAS 4.18.1 and are
-      unwrapped.
+- [ ] Rewarded interstitial — exists in MAS 4.18.2 and is unwrapped.
+- [ ] Custom native ad layouts — `setLayoutId`/`setLayoutView` with a
+      `Yodo1MasNativeAdViewBuilder`. The iOS header marks these "still in
+      testing, do not use", so only the built-in templates are wrapped.
 
 ---
 

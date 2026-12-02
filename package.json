@@ -24,6 +24,7 @@
     "ads",
     "mediation",
     "banner",
+    "native",
     "interstitial",
     "rewarded"
   ],
@@ -106,7 +107,8 @@
     },
     "ios": {
       "componentProvider": {
-        "Yodo1MasBannerView": "Yodo1MasBannerView"
+        "Yodo1MasBannerView": "Yodo1MasBannerView",
+        "Yodo1MasNativeView": "Yodo1MasNativeView"
       },
       "modulesProvider": {
         "Yodo1Mas": "Yodo1MasModule"

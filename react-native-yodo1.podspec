@@ -5,12 +5,12 @@ package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 # The MAS pod is configurable the same way the Android artifact is, so an app
 # can trade the full mediation bundle for a slimmer edition:
 #
-#   YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.1 pod install
+#   YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.2 pod install
 #
 # Yodo1MasFull depends on Yodo1MasCore, which is the only pod this plugin
 # actually compiles against.
 mas_pod = ENV["YODO1_MAS_POD"] || "Yodo1MasFull"
-mas_version = ENV["YODO1_MAS_VERSION"] || "4.18.1"
+mas_version = ENV["YODO1_MAS_VERSION"] || "4.18.2"
 
 Pod::Spec.new do |s|
   s.name         = "react-native-yodo1"
