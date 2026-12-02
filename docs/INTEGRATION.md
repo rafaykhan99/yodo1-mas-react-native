@@ -9,9 +9,9 @@ the end lists the errors actually hit while doing so, not hypothetical ones.
 | | |
 | --- | --- |
 | React Native | ≥ 0.76, New Architecture enabled |
-| Android | `minSdk` 24, `compileSdk` 35+, JDK 17 |
+| Android | `minSdk` 24, `compileSdk` 35+, JDK 17, Kotlin 2.2+ (see 2.3) |
 | iOS | 15.1+, CocoaPods, Xcode 16+ |
-| MAS | 4.18.1 (Android artifact + iOS pod) |
+| MAS | 4.18.2 (Android artifact + iOS pod) |
 
 Before you write any code, get these from the Yodo1 dashboard: a **MAS app key
 per platform** (they differ — one for the iOS listing, one for Android) and the
@@ -77,7 +77,22 @@ To pin or slim it, in `android/build.gradle`:
 buildscript {
   ext {
     Yodo1Mas_sdkArtifact = "com.yodo1.mas:core"   // core has no adapters
-    Yodo1Mas_sdkVersion  = "4.18.1"
+    Yodo1Mas_sdkVersion  = "4.18.2"
+  }
+}
+```
+
+MAS 4.18.2's mediation adapters need **Kotlin 2.2 or later**. React Native
+0.81 defaults to 2.1.20, so raise it, and pin the Kotlin Gradle plugin to that
+version. React Native's Gradle plugin otherwise keeps pulling in 2.1.20:
+
+```groovy
+buildscript {
+  ext {
+    kotlinVersion = "2.2.20"
+  }
+  dependencies {
+    classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
   }
 }
 ```
@@ -111,7 +126,7 @@ set is large.
 To use a lighter edition:
 
 ```sh
-YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.1 pod install
+YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.2 pod install
 ```
 
 ### 3.2 Info.plist
@@ -208,6 +223,18 @@ It is an ordinary view — put it in a flex layout, a `ScrollView`, an
 `Animated.View`, wherever it belongs. It reserves its slot before the network
 responds so nothing jumps.
 
+### Native
+
+```tsx
+import { Yodo1MasNativeAd } from 'react-native-yodo1';
+
+<Yodo1MasNativeAd placement="feed_native" style={{ height: 300 }} />
+```
+
+The network fits its template to the box you give it, so give it a height.
+The default is 300. See the [README](../README.md#native-ads) for props and
+sizing.
+
 ### Full screen
 
 ```tsx
@@ -252,6 +279,7 @@ adapters initialized and which are misconfigured.
 | Android: `Could not find com.anythink.sdk:...` | Your DNS blackholes `android-sdk.is.com` (ironSource's Maven) as an ad domain. Check with `nslookup android-sdk.is.com` — if it returns `127.0.0.1`, switch resolver or exclude the ironSource/TopOn adapters. |
 | Android: `Manifest merger failed ... allowBackup` | Missing `tools:replace="android:allowBackup"`, step 2.2. |
 | Android: mediation artifacts fail to resolve | Missing the repositories script, step 2.1. |
+| Android: `Module was compiled with an incompatible version of Kotlin ... 2.3.0, expected version is 2.1.0` | MAS 4.18.2's adapters need Kotlin 2.2+. Raise `kotlinVersion` and pin `kotlin-gradle-plugin:$kotlinVersion`, step 2.3. |
 | iOS: `call to consteval function ... is not a constant expression` in `fmt` | React Native 0.81 pins fmt 11.0.2, which Xcode 26's clang rejects; unrelated to this plugin. Patch it from your Podfile `post_install` — see [`example/ios/Podfile`](../example/ios/Podfile). |
 
 ---

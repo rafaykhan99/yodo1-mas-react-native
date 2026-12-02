@@ -3,12 +3,14 @@
 React Native bindings for the [Yodo1 MAS](https://developers.yodo1.com/docs/sdk/guides/android/integration)
 ad mediation SDK.
 
+Covers banners, native ads, interstitials, rewarded and app-open ads.
+
 The banner is a **real React Native view**, not a fixed overlay. It lays out with
 flexbox, scrolls inside a `ScrollView`, can be animated, and reports its own
 size back to JS — so you place it wherever it belongs in your tree instead of
 choosing between "top" and "bottom".
 
-> **Platform support:** Android (MAS 4.18.1) and iOS (MAS 4.18.1). Requires
+> **Platform support:** Android (MAS 4.18.2) and iOS (MAS 4.18.2). Requires
 > React Native ≥ 0.76 with the New Architecture enabled.
 
 **[Full integration guide →](docs/INTEGRATION.md)** — step by step, both platforms,
@@ -73,7 +75,27 @@ adapter. To slim the build down or pin a version, override the properties in
 buildscript {
   ext {
     Yodo1Mas_sdkArtifact = "com.yodo1.mas:core"
-    Yodo1Mas_sdkVersion  = "4.18.1"
+    Yodo1Mas_sdkVersion  = "4.18.2"
+  }
+}
+```
+
+#### Kotlin 2.2 or later
+
+MAS 4.18.2's mediation adapters depend on Kotlin stdlib 2.3. A Kotlin compiler
+older than 2.2 can't read that, and React Native 0.81 apps default to 2.1.20,
+so the build fails in `compileDebugKotlin` with *"Module was compiled with an
+incompatible version of Kotlin"*. Raise `kotlinVersion` and pin the Kotlin
+Gradle plugin to it in `android/build.gradle`. Setting `kotlinVersion` alone
+isn't enough, because React Native's Gradle plugin still pulls in 2.1.20.
+
+```groovy
+buildscript {
+  ext {
+    kotlinVersion = "2.2.20"
+  }
+  dependencies {
+    classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
   }
 }
 ```
@@ -104,7 +126,7 @@ Then `cd ios && pod install`.
 To use a lighter MAS edition, set the environment variables the podspec reads:
 
 ```sh
-YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.1 pod install
+YODO1_MAS_POD=Yodo1MasLite YODO1_MAS_VERSION=4.18.2 pod install
 ```
 
 Add to `ios/<App>/Info.plist`:
@@ -143,7 +165,7 @@ Podfile's `post_install`; see
 `example/` is a working RN app wired to this plugin: buttons to load/show every
 full-screen format, a size switcher for all five banner formats, an anchored
 adaptive banner that is an ordinary flex sibling, an inline banner that scrolls
-with the content, and a live event log.
+with the content, a native ad with a slot-height switcher, and a live event log.
 
 ```sh
 cd example && npm install
@@ -155,15 +177,18 @@ npm run ios          # in another
 
 # Android — release APK
 cd android
-./gradlew assembleRelease -PyodoAdmobAppId=ca-app-pub-XXXX~YYYY
+./gradlew assembleRelease \
+  -PyodoApplicationId=com.your.app \
+  -PyodoAdmobAppId=ca-app-pub-XXXX~YYYY
 # -> app/build/outputs/apk/release/app-release.apk
 ```
 
-Set `APP_KEY` in `example/App.tsx`, `applicationId` in
-`example/android/app/build.gradle`, and `GADApplicationIdentifier` in
-`example/ios/Example/Info.plist` to your own values first. The Android AdMob ID
-is a manifest placeholder, so `-PyodoAdmobAppId=` overrides it without editing
-the manifest.
+Set `APP_KEY` in `example/App.tsx` and `GADApplicationIdentifier` in
+`example/ios/Example/Info.plist` to your own values first. On Android, the
+package name and the AdMob ID are build flags (`-PyodoApplicationId=`,
+`-PyodoAdmobAppId=`), so neither has to be written into a tracked file. MAS
+checks the app key against the package name, so the two must belong to the same
+app profile.
 
 ## Initialize
 
@@ -319,6 +344,55 @@ banner.current?.destroyAd(); // release the ad view
 
 Changing `size`, `placement`, or `customData` rebuilds the ad view and reloads
 automatically — MAS requires those to be set before `loadAd()`.
+
+## Native ads
+
+```tsx
+import { Yodo1MasNativeAd } from 'react-native-yodo1';
+
+<Yodo1MasNativeAd placement="feed_native" style={{ height: 300 }} />;
+```
+
+MAS native ads are **templates**. The mediated network draws the headline, icon,
+media and call-to-action inside the box you give it. You size the slot with
+`style` like any other view, and the template fits itself to that box. The Yodo1
+dashboard decides whether the small or medium template is used. Width defaults
+to the parent's width and height to `300`.
+
+The slot's size is read **when the ad is requested**, so the component waits
+for its first layout before loading. If you resize the slot later, call
+`loadAd()` through the ref to have the network lay the template out again.
+
+```tsx
+<FlatList
+  data={posts}
+  renderItem={({ item, index }) => (
+    <>
+      <Post {...item} />
+      {index % 8 === 7 && (
+        <Yodo1MasNativeAd placement="feed_native" style={{ height: 120 }} />
+      )}
+    </>
+  )}
+/>
+```
+
+| Prop                | Type                   | Default | Notes                                       |
+| ------------------- | ---------------------- | ------- | ------------------------------------------- |
+| `placement`         | `string`               | —       | Placement name from the Yodo1 dashboard.    |
+| `customData`        | `string`               | —       | Forwarded to the mediated networks. Max 8KB. |
+| `adBackgroundColor` | `ColorValue`           | —       | Painted behind the template.                |
+| `autoLoad`          | `boolean`              | `true`  | Set `false` to load through the ref.        |
+| `style`             | `StyleProp<ViewStyle>` | —       | The box the template is fitted to.          |
+
+Events: `onAdLoaded` (with the slot `width`/`height`), `onAdFailedToLoad`,
+`onAdClicked`, `onAdRevenuePaid`. `onAdClicked` needs MAS 4.18.2 or later. Earlier
+SDKs have no click callback for native ads.
+
+A `Yodo1MasNativeAdHandle` ref exposes `loadAd()`, which replaces the current
+ad with a fresh one, and `destroyAd()`. Changing `placement` or `customData`
+requests a new ad automatically. Changing `adBackgroundColor` repaints the
+current ad without a reload.
 
 ## Full-screen ads
 

@@ -19,6 +19,12 @@ export {
   type Yodo1MasBannerProps,
   type Yodo1MasBannerHandle,
 } from './Yodo1MasBanner';
+export {
+  Yodo1MasNativeAd,
+  DEFAULT_NATIVE_AD_HEIGHT,
+  type Yodo1MasNativeAdProps,
+  type Yodo1MasNativeAdHandle,
+} from './Yodo1MasNativeAd';
 
 const emitter = new NativeEventEmitter(NativeYodo1Mas as never);
 

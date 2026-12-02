@@ -9,7 +9,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.module.model.ReactModuleInfo;
 import com.facebook.react.module.model.ReactModuleInfoProvider;
 
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,7 +44,8 @@ public class Yodo1MasPackage extends BaseReactPackage {
 
   @Override
   protected List<ModuleSpec> getViewManagers(ReactApplicationContext context) {
-    return Collections.singletonList(
-        ModuleSpec.viewManagerSpec(Yodo1MasBannerViewManager::new));
+    return Arrays.asList(
+        ModuleSpec.viewManagerSpec(Yodo1MasBannerViewManager::new),
+        ModuleSpec.viewManagerSpec(Yodo1MasNativeViewManager::new));
   }
 }

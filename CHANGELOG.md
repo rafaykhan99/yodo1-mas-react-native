@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+**Ads**
+
+- Native ads as a real React Native view (`<Yodo1MasNativeAd />`). The mediated
+  network fits its template to the box the component is laid out in. Supports
+  `placement`, `customData`, `adBackgroundColor`, `autoLoad`, imperative
+  `loadAd`/`destroyAd` through a ref, and load, failure and revenue events.
+  `onAdClicked` fires on both platforms with MAS 4.18.2 or later.
+- Default MAS SDK bumped to 4.18.2 on Android and iOS.
+
+**Breaking (Android)**
+
+- MAS 4.18.2's mediation adapters depend on Kotlin stdlib 2.3, so apps now need
+  Kotlin 2.2 or later. React Native 0.81 defaults to 2.1.20. Raise
+  `kotlinVersion` and pin `kotlin-gradle-plugin:$kotlinVersion` in
+  `android/build.gradle`, or stay on MAS 4.18.1 with
+  `Yodo1Mas_sdkVersion = "4.18.1"`.
+
 ## 0.1.0
 
 First release. Wraps Yodo1 MAS 4.18.1 on Android and iOS behind a New

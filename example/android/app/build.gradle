@@ -82,7 +82,9 @@ android {
     // its app key against at runtime.
     namespace "com.example"
     defaultConfig {
-        applicationId "com.JamieParish.TheWanderer"
+        // Override per build with -PyodoApplicationId=… so a real package name
+        // never has to be committed.
+        applicationId (project.findProperty('yodoApplicationId') ?: "com.JamieParish.TheWanderer")
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
