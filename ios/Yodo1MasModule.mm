@@ -251,6 +251,7 @@ RCT_EXPORT_MODULE(Yodo1Mas)
 
 - (void)showAd:(NSString *)adType
      placement:(NSString *)placement
+    customData:(NSString *)customData
        resolve:(RCTPromiseResolveBlock)resolve
         reject:(RCTPromiseRejectBlock)reject {
   if (![[Yodo1Mas sharedInstance] isInitialized]) {
@@ -264,8 +265,15 @@ RCT_EXPORT_MODULE(Yodo1Mas)
     return;
   }
 
-  if (placement.length > 0) {
-    [ad showAdWithPlacement:placement];
+  // JS sends @"" for "not set"; the SDK takes nil for that.
+  NSString *trimmedPlacement =
+      [placement stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+  NSString *placementOrNil = trimmedPlacement.length > 0 ? placement : nil;
+
+  if (customData.length > 0) {
+    [ad showAdWithPlacement:placementOrNil customData:customData];
+  } else if (placementOrNil != nil) {
+    [ad showAdWithPlacement:placementOrNil];
   } else {
     [ad showAd];
   }

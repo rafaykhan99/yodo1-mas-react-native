@@ -14,6 +14,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.yodo1.mas.Yodo1Mas;
 import com.yodo1.mas.Yodo1MasSdkConfiguration;
 import com.yodo1.mas.ad.Yodo1MasAdValue;
+import com.yodo1.mas.ad.Yodo1MasFullScreenAd;
 import com.yodo1.mas.appopenad.Yodo1MasAppOpenAd;
 import com.yodo1.mas.appopenad.Yodo1MasAppOpenAdListener;
 import com.yodo1.mas.appopenad.Yodo1MasAppOpenAdRevenueListener;
@@ -250,7 +251,7 @@ public class Yodo1MasModule extends NativeYodo1MasSpec {
   }
 
   @Override
-  public void showAd(String adType, String placement, Promise promise) {
+  public void showAd(String adType, String placement, String customData, Promise promise) {
     if (!requireInitialized(promise)) return;
 
     Activity activity = getReactApplicationContext().getCurrentActivity();
@@ -259,36 +260,31 @@ public class Yodo1MasModule extends NativeYodo1MasSpec {
       return;
     }
 
-    boolean hasPlacement = placement != null && !placement.trim().isEmpty();
+    Yodo1MasFullScreenAd<?> ad;
+    switch (adType) {
+      case AD_TYPE_INTERSTITIAL:
+        ad = Yodo1MasInterstitialAd.getInstance();
+        break;
+      case AD_TYPE_REWARDED:
+        ad = Yodo1MasRewardAd.getInstance();
+        break;
+      case AD_TYPE_APP_OPEN:
+        ad = Yodo1MasAppOpenAd.getInstance();
+        break;
+      default:
+        promise.reject(ERR_BAD_AD_TYPE, "Unsupported adType: " + adType);
+        return;
+    }
+
+    // JS sends "" for "not set"; the SDK's own overloads use null for that,
+    // and every shorter showAd variant forwards to this one.
+    String placementOrNull =
+        placement == null || placement.trim().isEmpty() ? null : placement;
+    String customDataOrNull = customData == null || customData.isEmpty() ? null : customData;
 
     activity.runOnUiThread(
         () -> {
-          switch (adType) {
-            case AD_TYPE_INTERSTITIAL:
-              if (hasPlacement) {
-                Yodo1MasInterstitialAd.getInstance().showAd(activity, placement);
-              } else {
-                Yodo1MasInterstitialAd.getInstance().showAd(activity);
-              }
-              break;
-            case AD_TYPE_REWARDED:
-              if (hasPlacement) {
-                Yodo1MasRewardAd.getInstance().showAd(activity, placement);
-              } else {
-                Yodo1MasRewardAd.getInstance().showAd(activity);
-              }
-              break;
-            case AD_TYPE_APP_OPEN:
-              if (hasPlacement) {
-                Yodo1MasAppOpenAd.getInstance().showAd(activity, placement);
-              } else {
-                Yodo1MasAppOpenAd.getInstance().showAd(activity);
-              }
-              break;
-            default:
-              promise.reject(ERR_BAD_AD_TYPE, "Unsupported adType: " + adType);
-              return;
-          }
+          ad.showAd(activity, placementOrNull, customDataOrNull);
           promise.resolve(null);
         });
   }

@@ -95,11 +95,24 @@ async function loadAd(adType: FullScreenAdType): Promise<void> {
   await NativeYodo1Mas.loadAd(adType);
 }
 
+/**
+ * Shows a loaded full-screen ad.
+ *
+ * `placement` is the placement name from the Yodo1 dashboard. It also fills
+ * the `{PLACEMENT}` macro in server-to-server rewarded callbacks.
+ *
+ * `customData` is an arbitrary string, up to 8 KB, attached to this ad's
+ * events. For rewarded ads it fills the `{CUSTOM_DATA}` macro in S2S
+ * callbacks, so your server can tie a reward to a specific grant (an order ID,
+ * a level, a signed payload). Encode structured data yourself, e.g. with
+ * `JSON.stringify`.
+ */
 async function showAd(
   adType: FullScreenAdType,
-  placement?: string
+  placement?: string,
+  customData?: string
 ): Promise<void> {
-  await NativeYodo1Mas.showAd(adType, placement ?? '');
+  await NativeYodo1Mas.showAd(adType, placement ?? '', customData ?? '');
 }
 
 async function isAdLoaded(adType: FullScreenAdType): Promise<boolean> {

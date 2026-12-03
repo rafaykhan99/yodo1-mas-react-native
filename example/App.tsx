@@ -191,6 +191,16 @@ function Demo() {
                 label="Show @placement"
                 onPress={() => Yodo1Mas.showAd(adType, 'demo_placement')}
               />
+              <Chip
+                label="Show + customData"
+                onPress={() =>
+                  Yodo1Mas.showAd(
+                    adType,
+                    'demo_placement',
+                    JSON.stringify({ source: 'example', ts: Date.now() })
+                  )
+                }
+              />
               <Chip label="Is loaded?" onPress={refreshLoaded} />
             </Row>
           </View>
