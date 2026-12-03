@@ -1,7 +1,7 @@
 # Next steps
 
-State of play after v0.2.0, roughly in the order worth doing. Nothing here is
-blocking use of the plugin — v0.2.0 installs and works — but the verification
+State of play after v0.2.1, roughly in the order worth doing. Nothing here is
+blocking use of the plugin — v0.2.1 installs and works — but the verification
 gaps in particular are worth closing before this carries real ad revenue.
 
 ---

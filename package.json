@@ -1,6 +1,6 @@
 {
   "name": "react-native-yodo1",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React Native plugin for the Yodo1 MAS ad mediation SDK, with a real view-based banner component",
   "author": {
     "name": "rafaykhan99",

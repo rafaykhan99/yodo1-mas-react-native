@@ -22,14 +22,14 @@ Not on the npm registry yet. Install the release tarball, which ships prebuilt
 so there is no build step on your machine:
 
 ```sh
-npm install https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.2.0/react-native-yodo1-0.2.0.tgz
+npm install https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.2.1/react-native-yodo1-0.2.1.tgz
 ```
 
 Or pin it in `package.json`:
 
 ```json
 "dependencies": {
-  "react-native-yodo1": "https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.2.0/react-native-yodo1-0.2.0.tgz"
+  "react-native-yodo1": "https://github.com/rafaykhan99/yodo1-mas-react-native/releases/download/v0.2.1/react-native-yodo1-0.2.1.tgz"
 }
 ```
 
