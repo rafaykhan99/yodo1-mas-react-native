@@ -409,6 +409,16 @@ if (await Yodo1Mas.isAdLoaded('rewarded')) {
 `adType` is `'interstitial' | 'rewarded' | 'appOpen'`. `showAd` resolves once
 the show request is handed to MAS; use the events for the actual outcome.
 
+`showAd(adType, placement?, customData?)` takes two optional strings:
+
+- `placement` is the placement name from the Yodo1 dashboard.
+- `customData` is any string up to 8 KB, attached to that ad's events. If
+  you're sending structured data, encode it yourself, e.g. with `JSON.stringify`.
+
+```tsx
+await Yodo1Mas.showAd('rewarded', 'level_complete', JSON.stringify({ level: 12 }));
+```
+
 ```tsx
 const sub = Yodo1Mas.addListener('adRewardEarned', ({ adType }) => {
   grantReward();
@@ -427,6 +437,39 @@ MAS retries failed loads on its own with a backoff. To drive retries yourself:
 ```tsx
 Yodo1Mas.setAutoDelayIfLoadFail('interstitial', false);
 ```
+
+### Server-to-server rewarded callbacks
+
+MAS can send your server a `POST` when a user finishes a rewarded ad, so you
+can grant the reward server-side, where a modified client can't fake it. Ask
+MAS support to register your callback URL first. Three of the callback's macros
+come from the app:
+
+| Macro           | Set it with                                                              |
+| --------------- | ------------------------------------------------------------------------ |
+| `{USER_ID}`     | `userIdentifier` in `Yodo1Mas.initialize()`, or `setUserIdentifier()`     |
+| `{PLACEMENT}`   | The second argument of `showAd`                                          |
+| `{CUSTOM_DATA}` | The third argument of `showAd`                                           |
+
+```tsx
+await Yodo1Mas.initialize({ appKey, userIdentifier: currentUser.id });
+
+// later, when offering the reward
+await Yodo1Mas.showAd(
+  'rewarded',
+  'double_coins',
+  JSON.stringify({ grantId: 'g_8f3a', coins: 200 })
+);
+```
+
+Pass `userIdentifier` to `initialize` rather than calling `setUserIdentifier`
+afterwards, so the ID is in place before MAS starts. Each value can be up to
+8,192 characters.
+
+On your server, check `{EVENT_TOKEN}`, which is `sha1(EVENT_ID + your event
+key)`, and ignore any `{EVENT_ID}` you've already processed. Callbacks can
+arrive a few minutes after the ad; `{TS}` is the impression time. **Keep the
+event key on your server. Never ship it in the app.**
 
 ## Privacy
 

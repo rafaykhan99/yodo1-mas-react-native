@@ -105,8 +105,6 @@ MAS supports these; the plugin does not surface them yet. None are required.
       tracking", rather than misreporting GDPR consent.
 - [ ] IAB TCF consent string — `getIABTCFString(key)`, useful for debugging
       what a CMP actually stored.
-- [ ] `customData` on `showAd` — both platforms accept it alongside
-      `placement`; only `placement` is currently plumbed through.
 - [ ] UMP `NOT_SET` state — currently collapsed to enable/disable, losing the
       third option that defers to your dashboard.
 - [ ] Rewarded interstitial — exists in MAS 4.18.2 and is unwrapped.

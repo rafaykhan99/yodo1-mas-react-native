@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+**Ads**
+
+- `showAd(adType, placement?, customData?)` takes an optional custom data
+  string, up to 8 KB. It's attached to the ad's events and fills the
+  `{CUSTOM_DATA}` macro in MAS's server-to-server rewarded callbacks. Works for
+  interstitial, rewarded and app-open ads on both platforms. Existing
+  two-argument calls behave exactly as before.
+
+**Docs**
+
+- New README section on server-to-server rewarded callbacks, showing which
+  plugin call fills `{USER_ID}`, `{PLACEMENT}` and `{CUSTOM_DATA}`.
+
 ## 0.2.0
 
 **Ads**

@@ -21,8 +21,11 @@ export interface Spec extends TurboModule {
   // --- full screen ads -----------------------------------------------------
   /** `adType`: 'interstitial' | 'rewarded' | 'appOpen' */
   loadAd(adType: string): Promise<void>;
-  /** Pass an empty string for `placement` to use the default placement. */
-  showAd(adType: string, placement: string): Promise<void>;
+  /**
+   * Pass an empty string for `placement` to use the default placement, and for
+   * `customData` to attach none.
+   */
+  showAd(adType: string, placement: string, customData: string): Promise<void>;
   isAdLoaded(adType: string): Promise<boolean>;
   setAutoDelayIfLoadFail(adType: string, enabled: boolean): void;
 
