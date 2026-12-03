@@ -191,16 +191,20 @@ function Demo() {
                 label="Show @placement"
                 onPress={() => Yodo1Mas.showAd(adType, 'demo_placement')}
               />
-              <Chip
-                label="Show + customData"
-                onPress={() =>
-                  Yodo1Mas.showAd(
-                    adType,
-                    'demo_placement',
-                    JSON.stringify({ source: 'example', ts: Date.now() })
-                  )
-                }
-              />
+              {/* Custom data fills {CUSTOM_DATA} in S2S rewarded callbacks,
+                  so the plugin only accepts it for rewarded ads. */}
+              {adType === 'rewarded' && (
+                <Chip
+                  label="Show + customData"
+                  onPress={() =>
+                    Yodo1Mas.showAd(
+                      'rewarded',
+                      'demo_placement',
+                      JSON.stringify({ source: 'example', ts: Date.now() })
+                    )
+                  }
+                />
+              )}
               <Chip label="Is loaded?" onPress={refreshLoaded} />
             </Row>
           </View>

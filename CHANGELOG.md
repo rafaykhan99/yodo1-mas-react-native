@@ -4,10 +4,11 @@
 
 **Ads**
 
-- `showAd(adType, placement?, customData?)` takes an optional custom data
-  string, up to 8 KB. It's attached to the ad's events and fills the
-  `{CUSTOM_DATA}` macro in MAS's server-to-server rewarded callbacks. Works for
-  interstitial, rewarded and app-open ads on both platforms. Existing
+- `showAd('rewarded', placement?, customData?)` takes an optional custom data
+  string, up to 8 KB, which fills the `{CUSTOM_DATA}` macro in MAS's
+  server-to-server rewarded callbacks. Only rewarded ads accept it, because MAS
+  sends no callback for the other formats. Passing it with `'interstitial'` or
+  `'appOpen'` is a TypeScript error and rejects at runtime. Existing
   two-argument calls behave exactly as before.
 
 **Docs**

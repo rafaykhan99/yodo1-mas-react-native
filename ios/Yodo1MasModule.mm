@@ -270,7 +270,11 @@ RCT_EXPORT_MODULE(Yodo1Mas)
       [placement stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
   NSString *placementOrNil = trimmedPlacement.length > 0 ? placement : nil;
 
-  if (customData.length > 0) {
+  // Custom data exists to fill {CUSTOM_DATA} in S2S rewarded callbacks, so it
+  // is only forwarded for rewarded ads. The JS layer already rejects it for
+  // the other types; this is the backstop.
+  BOOL isRewarded = [adType isEqualToString:kAdTypeRewarded];
+  if (isRewarded && customData.length > 0) {
     [ad showAdWithPlacement:placementOrNil customData:customData];
   } else if (placementOrNil != nil) {
     [ad showAdWithPlacement:placementOrNil];
