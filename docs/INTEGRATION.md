@@ -252,7 +252,8 @@ real outcome.
 
 If you grant rewards from your server through MAS's server-to-server callbacks,
 pass `userIdentifier` to `initialize` and a custom data string as the third
-argument of `showAd`. The README section
+argument of `showAd('rewarded', …)`. Custom data is accepted for rewarded ads
+only. The README section
 [Server-to-server rewarded callbacks](../README.md#server-to-server-rewarded-callbacks)
 shows which value fills which macro.
 

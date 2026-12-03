@@ -409,15 +409,20 @@ if (await Yodo1Mas.isAdLoaded('rewarded')) {
 `adType` is `'interstitial' | 'rewarded' | 'appOpen'`. `showAd` resolves once
 the show request is handed to MAS; use the events for the actual outcome.
 
-`showAd(adType, placement?, customData?)` takes two optional strings:
-
-- `placement` is the placement name from the Yodo1 dashboard.
-- `customData` is any string up to 8 KB, attached to that ad's events. If
-  you're sending structured data, encode it yourself, e.g. with `JSON.stringify`.
+`showAd` takes an optional `placement`, the placement name from the Yodo1
+dashboard. Rewarded ads also take an optional `customData` string, which
+fills `{CUSTOM_DATA}` in
+[server-to-server rewarded callbacks](#server-to-server-rewarded-callbacks):
 
 ```tsx
+await Yodo1Mas.showAd('interstitial', 'level_end');
 await Yodo1Mas.showAd('rewarded', 'level_complete', JSON.stringify({ level: 12 }));
 ```
+
+Custom data is rewarded-only because MAS sends no callback for interstitial or
+app-open ads, so it would have no effect there. Passing it with
+`'interstitial'` or `'appOpen'` is a TypeScript error, and at runtime `showAd`
+rejects.
 
 ```tsx
 const sub = Yodo1Mas.addListener('adRewardEarned', ({ adType }) => {
@@ -449,7 +454,7 @@ come from the app:
 | --------------- | ------------------------------------------------------------------------ |
 | `{USER_ID}`     | `userIdentifier` in `Yodo1Mas.initialize()`, or `setUserIdentifier()`     |
 | `{PLACEMENT}`   | The second argument of `showAd`                                          |
-| `{CUSTOM_DATA}` | The third argument of `showAd`                                           |
+| `{CUSTOM_DATA}` | The third argument of `showAd('rewarded', …)`, up to 8 KB                |
 
 ```tsx
 await Yodo1Mas.initialize({ appKey, userIdentifier: currentUser.id });

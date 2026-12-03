@@ -96,22 +96,39 @@ async function loadAd(adType: FullScreenAdType): Promise<void> {
 }
 
 /**
- * Shows a loaded full-screen ad.
+ * Shows a loaded rewarded ad.
  *
  * `placement` is the placement name from the Yodo1 dashboard. It also fills
  * the `{PLACEMENT}` macro in server-to-server rewarded callbacks.
  *
- * `customData` is an arbitrary string, up to 8 KB, attached to this ad's
- * events. For rewarded ads it fills the `{CUSTOM_DATA}` macro in S2S
- * callbacks, so your server can tie a reward to a specific grant (an order ID,
- * a level, a signed payload). Encode structured data yourself, e.g. with
- * `JSON.stringify`.
+ * `customData` is a string of up to 8 KB that fills the `{CUSTOM_DATA}` macro
+ * in S2S rewarded callbacks, so your server can tie a reward to a specific
+ * grant (an order ID, a level, a signed payload). Encode structured data
+ * yourself, e.g. with `JSON.stringify`.
  */
+function showAd(
+  adType: 'rewarded',
+  placement?: string,
+  customData?: string
+): Promise<void>;
+/**
+ * Shows a loaded full-screen ad.
+ *
+ * `placement` is the placement name from the Yodo1 dashboard. Custom data is
+ * only accepted for `'rewarded'`, the one format MAS sends S2S callbacks for.
+ */
+function showAd(adType: FullScreenAdType, placement?: string): Promise<void>;
 async function showAd(
   adType: FullScreenAdType,
   placement?: string,
   customData?: string
 ): Promise<void> {
+  // The overloads already stop typed callers; this guards plain JS.
+  if (customData && adType !== 'rewarded') {
+    throw new Error(
+      `Yodo1Mas.showAd: customData is only supported for 'rewarded' ads, not '${adType}'`
+    );
+  }
   await NativeYodo1Mas.showAd(adType, placement ?? '', customData ?? '');
 }
 

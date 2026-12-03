@@ -23,7 +23,7 @@ export interface Spec extends TurboModule {
   loadAd(adType: string): Promise<void>;
   /**
    * Pass an empty string for `placement` to use the default placement, and for
-   * `customData` to attach none.
+   * `customData` to attach none. `customData` is only honoured for 'rewarded'.
    */
   showAd(adType: string, placement: string, customData: string): Promise<void>;
   isAdLoaded(adType: string): Promise<boolean>;

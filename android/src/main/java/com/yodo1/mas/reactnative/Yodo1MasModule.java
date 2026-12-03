@@ -280,7 +280,13 @@ public class Yodo1MasModule extends NativeYodo1MasSpec {
     // and every shorter showAd variant forwards to this one.
     String placementOrNull =
         placement == null || placement.trim().isEmpty() ? null : placement;
-    String customDataOrNull = customData == null || customData.isEmpty() ? null : customData;
+    // Custom data exists to fill {CUSTOM_DATA} in S2S rewarded callbacks, so it
+    // is only forwarded for rewarded ads. The JS layer already rejects it for
+    // the other types; this is the backstop.
+    String customDataOrNull =
+        AD_TYPE_REWARDED.equals(adType) && customData != null && !customData.isEmpty()
+            ? customData
+            : null;
 
     activity.runOnUiThread(
         () -> {
